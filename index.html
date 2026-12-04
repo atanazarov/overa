@@ -1,112 +1,66 @@
-<!doctype html>
+<!DOCTYPE HTML>
+<!--
+  Aerial by HTML5 UP
+  Original template files supplied by the user in html5up-aerial.zip.
+  Free for personal and commercial use under the CCA 3.0 license.
+-->
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F7F6F3">
-<meta name="description" content="Sherzod Atanazarov Shukhratovich — shaxsiy portfolio va aloqa ma'lumotlari.">
-<title>Overa.uz — Sherzod Atanazarov Shukhratovich</title>
-<style>
-:root{color-scheme:light;--paper:#F7F6F3;--surface:#FFFFFF;--ink:#20201E;--muted:#787774;--line:#EAE9E5;--blue:#E1F3FE;--blue-ink:#1F6C9F;--green:#EDF3EC;--green-ink:#346538}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"SF Pro Display","Geist Sans","Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.shell{width:min(1240px,calc(100% - 64px));margin:0 auto}
-.topbar{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.wordmark{text-decoration:none;font-size:23px;font-weight:750;letter-spacing:-1.1px}
-.wordmark span{color:var(--muted);font-weight:500}
-.domain{font-family:"SF Mono","Geist Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-main{padding:76px 0 90px}
-.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
-.kicker{font-family:"SF Mono","Geist Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
-h1{font-family:"Newsreader","Playfair Display",Georgia,serif;font-size:clamp(48px,7vw,88px);font-weight:500;letter-spacing:-.045em;line-height:.99;margin:0;max-width:800px}
-.intro-note{max-width:230px;color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 5px}
-.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:18px;align-items:stretch}
-.portrait{position:relative;min-height:640px;background:#E8E2D9;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
-.portrait:after{content:"";position:absolute;inset:auto 0 0;height:25%;background:linear-gradient(0deg,rgba(20,20,18,.24),transparent);pointer-events:none}
-.photo-caption{position:absolute;z-index:1;left:24px;bottom:20px;color:#fff;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
-.details{display:grid;grid-template-rows:auto 1fr auto;gap:18px}
-.identity,.contact-panel,.note-panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:30px}
-.identity{min-height:210px}
-.section-label{font-family:"SF Mono","Geist Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 24px}
-.role{font-family:"Newsreader","Playfair Display",Georgia,serif;font-size:clamp(28px,3vw,38px);letter-spacing:-.035em;line-height:1.08;margin:0 0 14px;font-weight:500}
-.bio{color:var(--muted);font-size:14px;max-width:430px;margin:0}
-.contact-panel{display:flex;flex-direction:column;justify-content:space-between}
-.contact-list{display:grid;gap:0}
-.contact-item{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;padding:19px 0;border-top:1px solid var(--line)}
-.contact-item:first-child{border-top:0;padding-top:0}
-.contact-item:last-child{padding-bottom:0}
-.contact-meta{display:grid;gap:4px;min-width:0}
-.contact-meta small{font-family:"SF Mono","Geist Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.contact-meta strong{font-size:15px;font-weight:600;overflow-wrap:anywhere}
-.arrow{font-size:20px;color:var(--muted);transition:transform .2s}
-.contact-item:hover .arrow{transform:translate(3px,-3px)}
-.note-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 25px}
-.note-panel p{margin:0;font-size:12px;color:var(--muted)}
-.note-tag{white-space:nowrap;border-radius:999px;background:var(--blue);color:var(--blue-ink);padding:6px 10px;font-family:"SF Mono","Geist Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
-footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:11px}
-footer a{text-decoration:none}
-.reveal{opacity:0;transform:translateY(12px);transition:opacity 600ms cubic-bezier(.16,1,.3,1),transform 600ms cubic-bezier(.16,1,.3,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:850px){.shell{width:min(100% - 40px,680px)}main{padding:52px 0 65px}.intro{display:block}.intro-note{margin-top:20px;max-width:420px}.layout{grid-template-columns:1fr}.portrait{min-height:620px}.details{grid-template-rows:auto auto auto}.identity,.contact-panel{padding:25px}}
-@media(max-width:520px){.shell{width:calc(100% - 32px)}.topbar{height:70px}.wordmark{font-size:21px}.domain{font-size:10px}main{padding:42px 0 52px}.intro{margin-bottom:24px}.kicker{margin-bottom:13px}h1{font-size:clamp(44px,13vw,62px)}.intro-note{font-size:12px}.layout{gap:12px}.portrait{min-height:470px}.details{gap:12px}.identity,.contact-panel{padding:22px}.section-label{margin-bottom:18px}.role{font-size:31px}.bio{font-size:13px}.contact-item{padding:16px 0}.contact-meta strong{font-size:14px}.note-panel{padding:18px;align-items:flex-start;flex-direction:column;gap:10px}footer{font-size:10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
-</style>
+  <title>Sherzod Atanazarov — Shukhratovich</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101820" />
+  <meta name="description" content="Sherzod Atanazarov Shukhratovich — shaxsiy sahifa va aloqa ma'lumotlari." />
+  <link rel="stylesheet" href="https://raw.githubusercontent.com/16cameronk/html5up-aerial/master/assets/css/main.css" />
+  <noscript><link rel="stylesheet" href="https://raw.githubusercontent.com/16cameronk/html5up-aerial/master/assets/css/noscript.css" /></noscript>
+  <style>
+    #header { width: min(92vw, 560px); }
+    #header h1 { font-size: 1em; line-height: 1.5; margin: 0 0 .65em; letter-spacing: .04em; }
+    #header h1 .surname { display: block; font-size: .72em; line-height: 1.5; opacity: .78; }
+    #header .password-wrap { margin: 1.1em auto 1em; width: min(100%, 300px); }
+    #header input[type="password"] {
+      width: 100%; height: 2.8em; border: 1px solid rgba(255,255,255,.45);
+      border-radius: 3px; background: rgba(255,255,255,.08); color: #fff;
+      text-align: center; font: inherit; font-size: 1em; outline: none;
+    }
+    #header input[type="password"]::placeholder { color: rgba(255,255,255,.72); }
+    #header nav { margin: .7em 0 .8em; }
+    #header nav ul { display: flex; justify-content: center; align-items: center; gap: .75em; }
+    #header nav a { font-size: 1em; }
+    #header .contact { margin: .55em 0 0; font-size: 1em; line-height: 1.7; }
+    #header .contact a { color: inherit; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,.55); }
+    @media (max-width: 480px) {
+      #header { width: 90vw; }
+      #header nav ul { gap: .55em; }
+    }
+  </style>
 </head>
-<body>
-<div class="shell">
-<header class="topbar">
-<a class="wordmark" href="#top">Overa<span>.uz</span></a>
-<span class="domain">Personal portfolio</span>
-</header>
-<main id="top">
-<div class="intro reveal">
-<div>
-<p class="kicker">Portfolio / 01 — Sherzod Atanazarov</p>
-<h1>Sherzod Atanazarov<br>Shukhratovich.</h1>
-</div>
-<p class="intro-note">Shaxsiy sahifa. Kasbiy faoliyat, aloqa va raqamli loyihalar haqida qisqacha ma’lumot.</p>
-</div>
-<div class="layout">
-<figure class="portrait reveal">
-<img id="profilePhoto" alt="Sherzod Atanazarov Shukhratovich portreti" fetchpriority="high">
-<figcaption class="photo-caption">Sherzod Atanazarov Shukhratovich</figcaption>
-</figure>
-<div class="details">
-<section class="identity reveal">
-<p class="section-label">01 / Profil</p>
-<h2 class="role">IT sohasi mutaxassisi</h2>
-<p class="bio">Texnologiyalar, ta’lim va raqamli yechimlar bilan shug‘ullanaman.</p>
-</section>
-<section class="contact-panel reveal" id="contact">
-<p class="section-label">02 / Bog‘lanish</p>
-<div class="contact-list">
-<a class="contact-item" href="tel:+998992005353">
-<span class="contact-meta"><small>Telefon</small><strong>+998 99 200 53 53</strong></span><span class="arrow" aria-hidden="true">↗</span>
-</a>
-<a class="contact-item" href="mailto:shukhratovich.sh@gmail.com">
-<span class="contact-meta"><small>Email</small><strong>shukhratovich.sh@gmail.com</strong></span><span class="arrow" aria-hidden="true">↗</span>
-</a>
-<a class="contact-item" href="https://github.com/atanazarov" target="_blank" rel="noreferrer">
-<span class="contact-meta"><small>GitHub</small><strong>github.com/atanazarov</strong></span><span class="arrow" aria-hidden="true">↗</span>
-</a>
-</div>
-</section>
-<section class="note-panel reveal">
-<p>Yangi loyihalar va hamkorlik bo‘yicha bog‘lanish mumkin.</p>
-<span class="note-tag">Available for contact</span>
-</section>
-</div>
-</div>
-</main>
-<footer><span>© <span id="year"></span> Overa.uz</span><a href="mailto:shukhratovich.sh@gmail.com">Aloqa uchun yozing ↗</a></footer>
-</div>
-<script>
-(async()=>{try{const r=await fetch('./assets/profile.webp.b64');if(!r.ok)throw new Error('Photo asset unavailable');const b=(await r.text()).trim();document.getElementById('profilePhoto').src='data:image/webp;base64,'+b}catch(e){document.getElementById('profilePhoto').style.display='none'}})();
-document.getElementById('year').textContent=new Date().getFullYear();
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
-</script>
+<body class="is-preload">
+  <div id="wrapper">
+    <div id="bg"></div>
+    <div id="overlay"></div>
+    <div id="main">
+      <header id="header">
+        <h1>Sherzod Atanazarov<span class="surname">Shukhratovich</span></h1>
+        <form class="password-wrap" onsubmit="return false" autocomplete="off">
+          <input type="password" name="password" placeholder="Password" aria-label="Password" />
+        </form>
+        <nav aria-label="Ijtimoiy tarmoqlar">
+          <ul>
+            <li><a href="#" class="icon brands fa-telegram" aria-label="Telegram"><span class="label">Telegram</span></a></li>
+            <li><a href="#" class="icon brands fa-instagram" aria-label="Instagram"><span class="label">Instagram</span></a></li>
+            <li><a href="https://github.com/atanazarov" target="_blank" rel="noopener noreferrer" class="icon brands fa-github" aria-label="GitHub"><span class="label">GitHub</span></a></li>
+          </ul>
+        </nav>
+        <p class="contact"><a href="mailto:shukhratovich@gmail.com">shukhratovich@gmail.com</a></p>
+        <p class="contact"><a href="tel:+998992005353">+998 99 200 53 53</a></p>
+      </header>
+    </div>
+  </div>
+  <script>
+    window.onload = function() { document.body.classList.remove('is-preload'); };
+    window.ontouchmove = function() { return false; };
+    window.onorientationchange = function() { document.body.scrollTop = 0; };
+  </script>
 </body>
 </html>
