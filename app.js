@@ -72,9 +72,30 @@ $('nextMonth').addEventListener('click', () => {
   renderCalendar();
 });
 
-$('togglePassword').addEventListener('click', () => {
-  const password = $('password');
-  password.type = password.type === 'password' ? 'text' : 'password';
+const pinInputs = [...document.querySelectorAll('.pin-digit')];
+
+pinInputs.forEach((input, index) => {
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/[^0-9]/g, '').slice(-1);
+    if (input.value && index < pinInputs.length - 1) {
+      pinInputs[index + 1].focus();
+    }
+  });
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Backspace' && !input.value && index > 0) {
+      pinInputs[index - 1].focus();
+    }
+  });
+
+  input.addEventListener('paste', (event) => {
+    event.preventDefault();
+    const pasted = event.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, 4);
+    pasted.split('').forEach((digit, digitIndex) => {
+      if (pinInputs[digitIndex]) pinInputs[digitIndex].value = digit;
+    });
+    pinInputs[Math.min(pasted.length, pinInputs.length - 1)].focus();
+  });
 });
 
 $('loginForm').addEventListener('submit', (event) => {

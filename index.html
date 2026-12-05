@@ -52,9 +52,14 @@
       </section>
       <section class="panel admin-panel" aria-label="Admin panelga kirish">
         <div class="admin-heading"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg><h2>Admin panel</h2></div>
-        <form id="loginForm" autocomplete="on">
-          <label class="password-field"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8 2 2-2 2 2 2-3 3-2-2-2 2"/></svg><input id="password" type="password" placeholder="Parol" autocomplete="current-password" required /><button type="button" id="togglePassword" aria-label="Parolni ko‘rsatish">◉</button></label>
-          <button class="login-button" type="submit">Kirish <span>→</span></button>
+        <form id="loginForm" autocomplete="off">
+          <div class="pin-inputs" role="group" aria-label="4 xonali PIN-kod">
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="1-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="2-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="3-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="4-raqam" required />
+          </div>
+          <button class="login-button" type="submit">Verification</button>
           <p class="login-message" id="loginMessage" role="status"></p>
         </form>
       </section>
