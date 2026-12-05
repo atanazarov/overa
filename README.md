@@ -1,6 +1,6 @@
 # Sherzod Dashboard
 
-Responsive Uzbek-language dashboard with a live clock, monthly calendar, Urganch weather (Open-Meteo), and admin login UI.
+Responsive Uzbek-language dashboard with a live clock, monthly calendar, Xiva weather (Open-Meteo), and admin login UI.
 
 ## Run locally
 
