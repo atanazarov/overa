@@ -100,8 +100,20 @@ pinInputs.forEach((input, index) => {
 
 $('loginForm').addEventListener('submit', (event) => {
   event.preventDefault();
-  $('loginMessage').textContent =
-    'Kirish tizimini faollashtirish uchun xavfsiz server autentifikatsiyasi ulanishi kerak.';
+  const enteredPin = pinInputs.map((input) => input.value).join('');
+  if (enteredPin !== '7378') {
+    $('loginMessage').textContent = 'PIN-kod noto‘g‘ri';
+    pinInputs.forEach((input) => { input.value = ''; });
+    pinInputs[0].focus();
+    return;
+  }
+  $('hero').hidden = true;
+  document.querySelector('.content-grid').hidden = true;
+  document.querySelector('.footer').hidden = true;
+  $('ratesDashboard').hidden = false;
+  document.body.classList.add('rates-mode');
+  updateRatesClock();
+  loadSelectedRate();
 });
 
 async function loadWeather() {
@@ -163,3 +175,64 @@ updateClock();
 renderCalendar();
 setInterval(updateClock, 1000);
 loadWeather();
+
+const rateState = { currency: 'USD', period: 'DAY' };
+const rateMeta = {
+  USD: { code: 'USD', source: 'Markaziy bank', unit: 'UZS', url: 'https://cbu.uz/uz/arkhiv-kursov-valyut/json/' },
+  GOLD: { code: 'OLTIN', source: 'NBU', unit: 'UZS / 5 g', url: 'https://nbu.uz/jismoniy-shaxslar-omonatlar/nbudan-oltin-quymalari' },
+  BTC: { code: 'BTC', source: 'CoinGecko', unit: 'USD', url: 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd' }
+};
+function updateRatesClock() {
+  const now = new Date();
+  $('ratesDate').textContent = now.toLocaleDateString('uz-UZ', { day: '2-digit', month: 'long', year: 'numeric' });
+  $('ratesClock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+}
+function setRateDisplay(value, updated) {
+  $('selectedRate').textContent = value;
+  $('rateUpdated').textContent = updated || '';
+}
+async function loadSelectedRate() {
+  const meta = rateMeta[rateState.currency];
+  $('selectedCode').textContent = meta.code;
+  $('selectedUnit').textContent = meta.unit;
+  $('rateSource').textContent = meta.source;
+  setRateDisplay('Yuklanmoqda…', '');
+  try {
+    if (rateState.currency === 'USD') {
+      const response = await fetch(meta.url);
+      if (!response.ok) throw new Error('API');
+      const rates = await response.json();
+      const usd = rates.find((item) => item.Ccy === 'USD');
+      if (!usd) throw new Error('USD topilmadi');
+      setRateDisplay(Number(usd.Rate).toLocaleString('uz-UZ'), 'Yangilangan sana: ' + usd.Date);
+    } else if (rateState.currency === 'BTC') {
+      const response = await fetch(meta.url);
+      if (!response.ok) throw new Error('API');
+      const data = await response.json();
+      setRateDisplay(Number(data.bitcoin.usd).toLocaleString('en-US', { maximumFractionDigits: 2 }), 'USD · CoinGecko');
+    } else {
+      const response = await fetch(meta.url);
+      if (!response.ok) throw new Error('NBU');
+      const page = await response.text();
+      const clean = page.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ');
+      const match = clean.match(/5\\s*(?:gramm|грамм).*?(\\d[\\d ]{4,})/i);
+      if (!match) throw new Error('NBU narxi topilmadi');
+      setRateDisplay(match[1].trim(), 'NBU · 5 gramm');
+    }
+  } catch {
+    setRateDisplay('Mavjud emas', 'Ma’lumot manbasiga ulanib bo‘lmadi');
+  }
+}
+document.querySelectorAll('.currency-option').forEach((button) => {
+  button.addEventListener('click', () => {
+    rateState.currency = button.dataset.currency;
+    document.querySelectorAll('.currency-option').forEach((item) => item.classList.toggle('active', item === button));
+    loadSelectedRate();
+  });
+});
+document.querySelectorAll('.period-option').forEach((button) => {
+  button.addEventListener('click', () => {
+    rateState.period = button.dataset.period;
+    document.querySelectorAll('.period-option').forEach((item) => item.classList.toggle('active', item === button));
+  });
+});

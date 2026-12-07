@@ -64,6 +64,31 @@
         </form>
       </section>
     </section>
+    <section class="rates-dashboard" id="ratesDashboard" hidden aria-label="Valyuta kurslari">
+      <header class="rates-top"><span id="ratesDate"></span><span id="ratesClock"></span></header>
+      <div class="rates-layout">
+        <nav class="period-selector" aria-label="Davr tanlash">
+          <button type="button" class="period-option active" data-period="DAY">DAY</button>
+          <button type="button" class="period-option" data-period="WEEK">WEEK</button>
+          <button type="button" class="period-option" data-period="MONTH">MONTH</button>
+          <button type="button" class="period-option" data-period="YEAR">YEAR</button>
+        </nav>
+        <section class="rate-center">
+          <div class="rate-circle">
+            <span class="selected-code" id="selectedCode">USD</span>
+            <strong id="selectedRate">—</strong>
+            <span class="selected-unit" id="selectedUnit">UZS</span>
+          </div>
+          <div class="rate-source" id="rateSource">Markaziy bank</div>
+          <div class="rate-updated" id="rateUpdated"></div>
+        </section>
+        <nav class="currency-selector" aria-label="Valyuta tanlash">
+          <button type="button" class="currency-option active" data-currency="USD">USD</button>
+          <button type="button" class="currency-option" data-currency="GOLD">OLTIN</button>
+          <button type="button" class="currency-option" data-currency="BTC">BTC</button>
+        </nav>
+      </div>
+    </section>
     <footer class="footer">
     </footer>
   </main>
