@@ -189,9 +189,8 @@ function updateRatesClock() {
   $('ratesDate').textContent = now.toLocaleDateString('uz-UZ', { day: '2-digit', month: 'long', year: 'numeric' });
   $('ratesClock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
 }
-function setRateDisplay(value, updated) {
+function setRateDisplay(value) {
   $('selectedRate').textContent = value;
-  $('rateUpdated').textContent = updated || '';
 }
 async function loadSelectedRate() {
   const meta = rateMeta[rateState.currency];
@@ -218,7 +217,7 @@ async function loadSelectedRate() {
       const page = await response.text();
       const documentPage = new DOMParser().parseFromString(page, 'text/html');
       const goldRow = [...documentPage.querySelectorAll('tr')].find((row) =>
-        /5\\s*(?:gramm|грамм)/i.test(row.textContent)
+        /5\s*(?:gramm|грамм)/i.test(row.textContent)
       );
       const cells = goldRow ? [...goldRow.querySelectorAll('td, th')] : [];
       const sellingPrice = cells[1]?.textContent.replace(/[^0-9]/g, '');
