@@ -217,7 +217,7 @@ async function loadSelectedRate() {
       const response = await fetch(proxyUrl);
       if (!response.ok) throw new Error('NBU proxy');
       const page = await response.text();
-      const clean = page.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/\\s+/g, ' ');
+      const clean = new DOMParser().parseFromString(page, 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
       const match = clean.match(/5\\s*(?:gramm|грамм).*?(\\d[\\d ]{4,})/i);
       if (!match) throw new Error('NBU narxi topilmadi');
       setRateDisplay(match[1].trim(), 'NBU · 5 gramm · NBU sahifasidan');
