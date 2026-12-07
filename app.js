@@ -113,6 +113,7 @@ $('loginForm').addEventListener('submit', (event) => {
   $('ratesDashboard').hidden = false;
   document.body.classList.add('rates-mode');
   updateRatesClock();
+  setInterval(updateRatesClock, 1000);
   loadSelectedRate();
 });
 
@@ -211,13 +212,14 @@ async function loadSelectedRate() {
       const data = await response.json();
       setRateDisplay(Number(data.bitcoin.usd).toLocaleString('en-US', { maximumFractionDigits: 2 }), 'USD · CoinGecko');
     } else {
-      const response = await fetch(meta.url);
-      if (!response.ok) throw new Error('NBU');
+      const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(meta.url);
+      const response = await fetch(proxyUrl);
+      if (!response.ok) throw new Error('NBU proxy');
       const page = await response.text();
-      const clean = page.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ');
+      const clean = page.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/\\s+/g, ' ');
       const match = clean.match(/5\\s*(?:gramm|грамм).*?(\\d[\\d ]{4,})/i);
       if (!match) throw new Error('NBU narxi topilmadi');
-      setRateDisplay(match[1].trim(), 'NBU · 5 gramm');
+      setRateDisplay(match[1].trim(), 'NBU · 5 gramm · NBU sahifasidan');
     }
   } catch {
     setRateDisplay('Mavjud emas', 'Ma’lumot manbasiga ulanib bo‘lmadi');
@@ -234,5 +236,50 @@ document.querySelectorAll('.period-option').forEach((button) => {
   button.addEventListener('click', () => {
     rateState.period = button.dataset.period;
     document.querySelectorAll('.period-option').forEach((item) => item.classList.toggle('active', item === button));
+    loadPeriodHistory();
   });
 });
+
+const periodDays = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
+function drawRateChart(values) {
+  const target = $('rateChart');
+  if (!values || values.length < 2) { target.innerHTML = ''; return; }
+  const nums = values.map(Number).filter(Number.isFinite);
+  if (nums.length < 2) { target.innerHTML = ''; return; }
+  const min = Math.min(...nums), max = Math.max(...nums), span = max - min || 1;
+  const points = nums.map((v, i) => `${(i/(nums.length-1))*320},${78-((v-min)/span)*68}`).join(' ');
+  target.innerHTML = `<svg viewBox="0 0 320 88" role="img" aria-label="Kurs grafigi"><polyline points="${points}"></polyline></svg>`;
+}
+async function loadPeriodHistory() {
+  const days = periodDays[rateState.period];
+  if (rateState.currency === 'GOLD') {
+    $('rateUpdated').textContent += ' · NBU tarixiy qatori ochiq API orqali mavjud emas';
+    $('rateChart').innerHTML = '';
+    return;
+  }
+  try {
+    if (rateState.currency === 'BTC') {
+      const response = await fetch(`https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=${days}`);
+      if (!response.ok) throw new Error('BTC history');
+      const data = await response.json();
+      drawRateChart(data.prices.map((item) => item[1]));
+    } else {
+      const today = new Date();
+      const values = [];
+      const step = days === 1 ? 1 : Math.max(1, Math.floor(days / 24));
+      for (let ago = days - 1; ago >= 0; ago -= step) {
+        const date = new Date(today);
+        date.setDate(date.getDate() - ago);
+        const dateKey = date.toISOString().slice(0, 10);
+        const response = await fetch(`https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/${dateKey}/`);
+        if (!response.ok) continue;
+        const data = await response.json();
+        if (data[0]?.Rate) values.push(Number(data[0].Rate));
+      }
+      drawRateChart(values);
+    }
+  } catch {
+    $('rateChart').innerHTML = '';
+    $('rateUpdated').textContent += ' · Tarixiy grafik yuklanmadi';
+  }
+}
