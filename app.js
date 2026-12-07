@@ -115,6 +115,7 @@ $('loginForm').addEventListener('submit', (event) => {
   updateRatesClock();
   setInterval(updateRatesClock, 1000);
   loadSelectedRate();
+  loadPeriodHistory();
 });
 
 async function loadWeather() {
@@ -230,6 +231,7 @@ document.querySelectorAll('.currency-option').forEach((button) => {
     rateState.currency = button.dataset.currency;
     document.querySelectorAll('.currency-option').forEach((item) => item.classList.toggle('active', item === button));
     loadSelectedRate();
+    loadPeriodHistory();
   });
 });
 document.querySelectorAll('.period-option').forEach((button) => {
@@ -270,7 +272,7 @@ async function loadPeriodHistory() {
       for (let ago = days - 1; ago >= 0; ago -= step) {
         const date = new Date(today);
         date.setDate(date.getDate() - ago);
-        const dateKey = date.toISOString().slice(0, 10);
+        const dateKey = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
         const response = await fetch(`https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/${dateKey}/`);
         if (!response.ok) continue;
         const data = await response.json();
