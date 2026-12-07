@@ -181,7 +181,7 @@ loadWeather();
 const rateState = { currency: 'USD', period: 'DAY' };
 const rateMeta = {
   USD: { code: 'USD', source: 'Markaziy bank', unit: 'UZS', url: 'https://cbu.uz/uz/arkhiv-kursov-valyut/json/' },
-  GOLD: { code: 'OLTIN', source: 'NBU', unit: 'UZS / 5 g', url: 'https://nbu.uz/jismoniy-shaxslar-omonatlar/nbudan-oltin-quymalari' },
+  GOLD: { code: 'OLTIN', unit: 'UZS / 1 g', url: 'https://cbu.uz/uz/banknotes-coins/gold-bars/prices/' },
   BTC: { code: 'BTC', source: 'CoinGecko', unit: 'USD', url: 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd' }
 };
 function updateRatesClock() {
@@ -197,7 +197,6 @@ async function loadSelectedRate() {
   const meta = rateMeta[rateState.currency];
   $('selectedCode').textContent = meta.code;
   $('selectedUnit').textContent = meta.unit;
-  $('rateSource').textContent = meta.source;
   setRateDisplay('Yuklanmoqda…', '');
   try {
     if (rateState.currency === 'USD') {
@@ -206,24 +205,29 @@ async function loadSelectedRate() {
       const rates = await response.json();
       const usd = rates.find((item) => item.Ccy === 'USD');
       if (!usd) throw new Error('USD topilmadi');
-      setRateDisplay(Number(usd.Rate).toLocaleString('uz-UZ'), 'Yangilangan sana: ' + usd.Date);
+      setRateDisplay(Number(usd.Rate).toLocaleString('uz-UZ'));
     } else if (rateState.currency === 'BTC') {
       const response = await fetch(meta.url);
       if (!response.ok) throw new Error('API');
       const data = await response.json();
-      setRateDisplay(Number(data.bitcoin.usd).toLocaleString('en-US', { maximumFractionDigits: 2 }), 'USD · CoinGecko');
+      setRateDisplay(Number(data.bitcoin.usd).toLocaleString('en-US', { maximumFractionDigits: 2 }));
     } else {
       const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(meta.url);
       const response = await fetch(proxyUrl);
-      if (!response.ok) throw new Error('NBU proxy');
+      if (!response.ok) throw new Error('CBU gold page');
       const page = await response.text();
-      const clean = new DOMParser().parseFromString(page, 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
-      const match = clean.match(/5\\s*(?:gramm|грамм).*?(\\d[\\d ]{4,})/i);
-      if (!match) throw new Error('NBU narxi topilmadi');
-      setRateDisplay(match[1].trim(), 'NBU · 5 gramm · NBU sahifasidan');
+      const documentPage = new DOMParser().parseFromString(page, 'text/html');
+      const goldRow = [...documentPage.querySelectorAll('tr')].find((row) =>
+        /5\\s*(?:gramm|грамм)/i.test(row.textContent)
+      );
+      const cells = goldRow ? [...goldRow.querySelectorAll('td, th')] : [];
+      const sellingPrice = cells[1]?.textContent.replace(/[^0-9]/g, '');
+      const pricePerGram = Number(sellingPrice) / 5;
+      if (!Number.isFinite(pricePerGram) || pricePerGram <= 0) throw new Error('CBU gold price not found');
+      setRateDisplay(Math.round(pricePerGram).toLocaleString('uz-UZ'));
     }
   } catch {
-    setRateDisplay('Mavjud emas', 'Ma’lumot manbasiga ulanib bo‘lmadi');
+    setRateDisplay('Mavjud emas');
   }
 }
 document.querySelectorAll('.currency-option').forEach((button) => {
@@ -255,7 +259,6 @@ function drawRateChart(values) {
 async function loadPeriodHistory() {
   const days = periodDays[rateState.period];
   if (rateState.currency === 'GOLD') {
-    $('rateUpdated').textContent += ' · NBU tarixiy qatori ochiq API orqali mavjud emas';
     $('rateChart').innerHTML = '';
     return;
   }
@@ -282,6 +285,5 @@ async function loadPeriodHistory() {
     }
   } catch {
     $('rateChart').innerHTML = '';
-    $('rateUpdated').textContent += ' · Tarixiy grafik yuklanmadi';
   }
 }
