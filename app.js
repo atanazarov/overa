@@ -107,7 +107,7 @@ $('loginForm').addEventListener('submit', (event) => {
     pinInputs[0].focus();
     return;
   }
-  $('hero').hidden = true;
+  document.querySelector('.hero').hidden = true;
   document.querySelector('.content-grid').hidden = true;
   document.querySelector('.footer').hidden = true;
   $('ratesDashboard').hidden = false;
