@@ -7,6 +7,29 @@ const RATE_META = {
 const PERIOD_DAYS = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
 const state = { currency: 'USD', period: 'DAY', rateRequestId: 0, historyRequestId: 0 };
 
+export function parseCbuRate(data, currency = 'USD') {
+  const entry = Array.isArray(data)
+    ? data.find((item) => item.Ccy === currency)
+    : data;
+  const rate = Number(entry?.Rate);
+
+  if (!Number.isFinite(rate) || rate <= 0) {
+    throw new Error(`${currency} kursi topilmadi yoki noto‘g‘ri`);
+  }
+
+  return rate;
+}
+
+export function parseGoldPricePerGram(cells) {
+  const fiveGramPrice = Number(String(cells?.[1] ?? '').replace(/[^0-9]/g, ''));
+
+  if (!Number.isFinite(fiveGramPrice) || fiveGramPrice <= 0) {
+    throw new Error('5 gramm oltin narxi topilmadi');
+  }
+
+  return Math.round(fiveGramPrice / 5);
+}
+
 function updateRatesClock() {
   const now = new Date();
   document.getElementById('ratesDate').textContent =
@@ -74,11 +97,7 @@ async function loadSelectedRate() {
         'https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/'
       );
       const data = await response.json();
-      const usd = Array.isArray(data)
-        ? data.find((item) => item.Ccy === 'USD')
-        : data;
-      if (!Number.isFinite(Number(usd?.Rate))) throw new Error('USD kursi topilmadi');
-      displayValue = Number(usd.Rate).toLocaleString('uz-UZ');
+      displayValue = parseCbuRate(data, 'USD').toLocaleString('uz-UZ');
     } else if (currency === 'BTC') {
       const response = await fetchWithFallback(
         'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd'
@@ -97,10 +116,10 @@ async function loadSelectedRate() {
       const row = [...documentPage.querySelectorAll('tr')].find((item) =>
         /5\s*gramm/i.test(item.textContent)
       );
-      const priceText = row?.querySelectorAll('td, th')[1]?.textContent || '';
-      const price = Number(priceText.replace(/[^0-9]/g, ''));
-      if (!Number.isFinite(price) || price <= 0) throw new Error('Oltin narxi topilmadi');
-      displayValue = Math.round(price / 5).toLocaleString('uz-UZ');
+      const cells = row
+        ? [...row.querySelectorAll('td, th')].map((cell) => cell.textContent)
+        : [];
+      displayValue = parseGoldPricePerGram(cells).toLocaleString('uz-UZ');
     }
 
     if (requestId === state.rateRequestId) {
@@ -134,12 +153,12 @@ async function loadUsdHistory(days, requestId) {
 
   const results = await Promise.all(dates.map(async (dateKey) => {
     try {
-      const response = await fetch(
+      const response = await fetchWithFallback(
         `https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/${dateKey}/`
       );
       if (!response.ok) return null;
       const data = await response.json();
-      return Number(data[0]?.Rate) || null;
+      return parseCbuRate(data, 'USD');
     } catch {
       return null;
     }
