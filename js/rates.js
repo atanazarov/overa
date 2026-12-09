@@ -183,7 +183,32 @@ async function loadPeriodHistory() {
 
 export function initializeRates() {
   const dashboard = document.getElementById('ratesDashboard');
-  if (!dashboard) return;
+  const openButton = document.getElementById('openRates');
+  const closeButton = document.getElementById('closeRates');
+  if (!dashboard || !openButton || !closeButton) return;
+
+  let clockInterval;
+
+  function openRates() {
+    dashboard.hidden = false;
+    document.body.classList.add('rates-mode');
+    updateRatesClock();
+    window.clearInterval(clockInterval);
+    clockInterval = window.setInterval(updateRatesClock, 1000);
+    loadSelectedRate();
+    loadPeriodHistory();
+    closeButton.focus();
+  }
+
+  function closeRates() {
+    dashboard.hidden = true;
+    document.body.classList.remove('rates-mode');
+    window.clearInterval(clockInterval);
+    openButton.focus();
+  }
+
+  openButton.addEventListener('click', openRates);
+  closeButton.addEventListener('click', closeRates);
 
   document.querySelectorAll('.currency-option').forEach((button) => {
     button.addEventListener('click', () => {
@@ -191,6 +216,7 @@ export function initializeRates() {
       state.currency = button.dataset.currency;
       document.querySelectorAll('.currency-option').forEach((item) => {
         item.classList.toggle('active', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
       });
       loadSelectedRate();
       loadPeriodHistory();
@@ -203,12 +229,13 @@ export function initializeRates() {
       state.period = button.dataset.period;
       document.querySelectorAll('.period-option').forEach((item) => {
         item.classList.toggle('active', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
       });
       loadPeriodHistory();
     });
   });
 
-  window.updateRatesClock = updateRatesClock;
-  window.loadSelectedRate = loadSelectedRate;
-  window.loadPeriodHistory = loadPeriodHistory;
+  document.querySelectorAll('.currency-option, .period-option').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+  });
 }
