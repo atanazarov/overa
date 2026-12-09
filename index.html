@@ -58,9 +58,9 @@
         <form id="loginForm" autocomplete="off" aria-describedby="loginMessage">
           <div class="pin-inputs" role="group" aria-label="4 xonali PIN-kod">
             <input class="pin-digit" type="text" disabled inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="1-raqam" required />
-            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="2-raqam" required />
-            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="3-raqam" required />
-            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="4-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" disabled aria-label="2-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" disabled aria-label="3-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" disabled aria-label="4-raqam" required />
           </div>
           <button class="login-button" type="submit" disabled>Admin kirishi o‘chiq</button>
           <p class="login-message" id="loginMessage" role="status">Server autentifikatsiyasi ulanmaguncha admin panelga kirish o‘chirilgan.</p>
