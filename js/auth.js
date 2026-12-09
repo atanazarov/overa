@@ -1,15 +1,10 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config.js';
-
-const CONFIGURED = !SUPABASE_URL.includes('YOUR_PROJECT_ID')
-  && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+const ADMIN_PIN = '7378';
 
 export function initializeAuth({ onAuthenticated, onSignedOut } = {}) {
   const form = document.getElementById('loginForm');
   if (!form) return;
 
-  const emailInput = document.getElementById('adminEmail');
-  const passwordInput = document.getElementById('adminPassword');
+  const inputs = [...form.querySelectorAll('.pin-digit')];
   const submitButton = form.querySelector('button[type="submit"]');
   const message = document.getElementById('loginMessage');
 
@@ -19,95 +14,60 @@ export function initializeAuth({ onAuthenticated, onSignedOut } = {}) {
     message.classList.toggle('is-error', isError);
   };
 
-  if (!CONFIGURED) {
-    form.querySelectorAll('input, button').forEach((control) => {
-      control.disabled = true;
-    });
-    setMessage('Supabase sozlamalari kiritilmagan. README dagi sozlash bosqichlarini bajaring.', true);
-    return;
-  }
-
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: false
-    }
-  });
-
   const setLoading = (loading) => {
     submitButton.disabled = loading;
     submitButton.textContent = loading ? 'Tekshirilmoqda...' : 'Admin panelga kirish';
   };
 
-  const verifyAdmin = async (session) => {
-    if (!session) {
-      onSignedOut?.();
-      return;
-    }
+  inputs.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/\\D/g, '').slice(-1);
+      if (input.value && index < inputs.length - 1) inputs[index + 1].focus();
+    });
 
-    const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) {
-      await supabase.auth.signOut();
-      onSignedOut?.();
-      setMessage('Sessiyani tekshirib bo‘lmadi. Qayta kiring.', true);
-      return;
-    }
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Backspace' && !input.value && index > 0) {
+        inputs[index - 1].focus();
+      }
+    });
 
-    if (data.user.app_metadata?.role !== 'admin') {
-      await supabase.auth.signOut();
-      onSignedOut?.();
-      setMessage('Bu hisobga admin huquqi berilmagan.', true);
-      return;
-    }
-
-    setMessage('Muvaffaqiyatli kirildi.');
-    onAuthenticated?.(data.user);
-  };
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    setLoading(true);
-    setMessage('Hisob tekshirilmoqda...');
-
-    try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: emailInput.value.trim(),
-        password: passwordInput.value
+    input.addEventListener('paste', (event) => {
+      const pasted = event.clipboardData?.getData('text').replace(/\\D/g, '').slice(0, 4);
+      if (!pasted) return;
+      event.preventDefault();
+      pasted.split('').forEach((digit, digitIndex) => {
+        if (inputs[digitIndex]) inputs[digitIndex].value = digit;
       });
+      inputs[Math.min(pasted.length, inputs.length) - 1]?.focus();
+    });
+  });
 
-      if (error || !data.session) {
-        setMessage('Email yoki parol noto‘g‘ri.', true);
-        return;
-      }
-
-      await verifyAdmin(data.session);
-    } catch {
-      setMessage('Kirish vaqtida xatolik yuz berdi. Keyinroq urinib ko‘ring.', true);
-    } finally {
-      setLoading(false);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const pin = inputs.map((input) => input.value).join('');
+    if (pin.length !== 4) {
+      setMessage('4 xonali PIN-kodni to‘liq kiriting.', true);
+      return;
     }
-  });
 
-  document.getElementById('adminExit')?.addEventListener('click', async () => {
     setLoading(true);
-    const { error } = await supabase.auth.signOut();
+    if (pin === ADMIN_PIN) {
+      setMessage('Muvaffaqiyatli kirildi.');
+      form.reset();
+      onAuthenticated?.();
+    } else {
+      setMessage('PIN-kod noto‘g‘ri.', true);
+      inputs.forEach((input) => { input.value = ''; });
+      inputs[0]?.focus();
+    }
     setLoading(false);
-    if (error) setMessage('Hisobdan chiqishda xatolik yuz berdi.', true);
   });
 
-  supabase.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_OUT') onSignedOut?.();
+  document.getElementById('adminExit')?.addEventListener('click', () => {
+    onSignedOut?.();
+    setMessage('PIN-kodni kiriting.');
+    inputs[0]?.focus();
   });
 
-  supabase.auth.getSession()
-    .then(({ data, error }) => {
-      if (error) {
-        setMessage('Sessiyani yuklab bo‘lmadi. Qayta kiring.', true);
-        return;
-      }
-      if (data.session) return verifyAdmin(data.session);
-      onSignedOut?.();
-    })
-    .catch(() => setMessage('Supabase bilan bog‘lanib bo‘lmadi.', true));
+  inputs[0]?.focus();
 }
