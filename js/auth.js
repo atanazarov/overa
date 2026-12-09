@@ -21,7 +21,7 @@ export function initializeAuth({ onAuthenticated, onSignedOut } = {}) {
 
   inputs.forEach((input, index) => {
     input.addEventListener('input', () => {
-      input.value = input.value.replace(/\\D/g, '').slice(-1);
+      input.value = input.value.replace(/\D/g, '').slice(-1);
       if (input.value && index < inputs.length - 1) inputs[index + 1].focus();
     });
 
@@ -32,7 +32,7 @@ export function initializeAuth({ onAuthenticated, onSignedOut } = {}) {
     });
 
     input.addEventListener('paste', (event) => {
-      const pasted = event.clipboardData?.getData('text').replace(/\\D/g, '').slice(0, 4);
+      const pasted = event.clipboardData?.getData('text').replace(/\D/g, '').slice(0, 4);
       if (!pasted) return;
       event.preventDefault();
       pasted.split('').forEach((digit, digitIndex) => {
