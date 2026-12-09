@@ -1,6 +1,6 @@
 # Overa Dashboard
 
-Responsive Uzbek-language dashboard built with semantic HTML, CSS and native JavaScript ES modules.
+Responsive Uzbek-language dashboard built with semantic HTML, CSS and native JavaScript ES modules. Runtime has no third-party JavaScript dependencies.
 
 ## Development
 
@@ -10,31 +10,23 @@ npm run lint
 npm test
 ```
 
-For local preview, serve the repository root with any static HTTP server. ES modules should not be opened through a `file://` URL.
+Serve the repository root with a local HTTP server; ES modules do not run from a `file://` URL.
+
+## Performance
+
+- Uses the system font stack; no external font download is required.
+- The decorative background is requested at a reduced resolution and quality.
+- Weather coordinates are cached for 30 days and current conditions for 10 minutes.
+- Weather requests have an 8-second timeout and retain recent cached data when the API is unavailable.
+- Calendar updates reuse cached date formatting and batch DOM insertion.
 
 ## Admin panel
 
-Admin panelga kirish 4 xonali doimiy PIN-kod orqali amalga oshadi. Hozirgi vaqtinchalik versiyada PIN frontend kodida tekshiriladi. GitHub Pages statik hosting bo‘lgani uchun bu usul xavfsiz autentifikatsiya hisoblanmaydi; sayt serverga ko‘chirilganda PIN tekshiruvini server tomoniga o‘tkazish kerak.
+Admin access currently uses a fixed four-digit PIN checked in frontend JavaScript. This is a temporary convenience gate, not secure authentication: visitors can inspect the public source and recover the PIN. Before storing or changing private data, move authentication and authorization to a server-side service. The PIN is intentionally unchanged in this cleanup.
 
-## Project structure
+## External services
 
-```text
-overa/
-├── css/
-│   └── main.css
-├── js/
-│   ├── app.js
-│   ├── auth.js
-│   ├── admin.js
-│   ├── calendar.js
-│   └── weather.js
-├── tests/
-├── index.html
-└── package.json
-```
+- Weather and geocoding: Open-Meteo APIs.
+- Decorative background image: Unsplash image CDN.
 
-## External data
-
-- Weather: Open-Meteo geocoding and forecast APIs.
-
-Automated tests cover calendar date calculations and weather-code labels. External API availability and live browser rendering still require manual smoke testing.
+Automated checks cover calendar calculations, weather labels and PIN comparison. External API availability and visual browser behavior still require a live smoke test.
