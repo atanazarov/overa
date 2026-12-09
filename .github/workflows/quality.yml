@@ -2,7 +2,7 @@ name: Quality checks
 
 on:
   push:
-    branches: [main, "refactor/**"]
+    branches: [main, "refactor/**", "perf/**", "fix/**", "feature/**"]
   pull_request:
     branches: [main]
 
