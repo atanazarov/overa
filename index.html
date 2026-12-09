@@ -63,7 +63,38 @@
           <p class="login-message" id="loginMessage" role="status">Server autentifikatsiyasi ulanmaguncha admin panelga kirish o‘chirilgan.</p>
         </form>
       </section>
-    </section></main>
+    </section>
+    <section class="admin-dashboard" id="adminDashboard" hidden aria-label="Admin dashboard">
+      <header class="admin-dashboard-header glass">
+        <div class="admin-brand">
+          <span class="admin-brand-mark">O</span>
+          <div><p class="admin-eyebrow">OVERA.UZ</p><h1>Admin dashboard</h1></div>
+        </div>
+        <button class="admin-exit" id="adminExit" type="button"><span aria-hidden="true">←</span> Asosiy sahifa</button>
+      </header>
+      <div class="admin-dashboard-intro">
+        <p class="admin-eyebrow">BOSHQARUV PANELI</p>
+        <h2>Xush kelibsiz</h2>
+        <p>Kerakli bo‘limni tanlang. Funksiyalar keyingi bosqichlarda ulanadi.</p>
+      </div>
+      <div class="admin-shortcuts">
+        <button class="admin-shortcut glass" type="button" data-admin-placeholder="Kontent boshqaruvi">
+          <span class="shortcut-icon">✎</span><span class="shortcut-copy"><strong>Kontent boshqaruvi</strong><small>Matn va ma’lumotlarni boshqarish</small></span><span class="shortcut-arrow">↗</span>
+        </button>
+        <button class="admin-shortcut glass" type="button" data-admin-placeholder="Kalendar">
+          <span class="shortcut-icon">▦</span><span class="shortcut-copy"><strong>Kalendar</strong><small>Rejalar va sanalar</small></span><span class="shortcut-arrow">↗</span>
+        </button>
+        <button class="admin-shortcut glass" type="button" data-admin-placeholder="Ob-havo">
+          <span class="shortcut-icon">☼</span><span class="shortcut-copy"><strong>Ob-havo</strong><small>Ob-havo bo‘limi sozlamalari</small></span><span class="shortcut-arrow">↗</span>
+        </button>
+        <button class="admin-shortcut glass" type="button" data-admin-placeholder="Sozlamalar">
+          <span class="shortcut-icon">⚙</span><span class="shortcut-copy"><strong>Sozlamalar</strong><small>Saytning umumiy sozlamalari</small></span><span class="shortcut-arrow">↗</span>
+        </button>
+      </div>
+      <p class="admin-toast" id="adminToast" role="status" aria-live="polite" hidden></p>
+      <footer class="admin-dashboard-footer">OVERA.UZ <span>Admin boshqaruv paneli</span></footer>
+    </section>
+    </main>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
