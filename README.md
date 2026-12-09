@@ -2,11 +2,6 @@
 
 Responsive Uzbek-language dashboard built with semantic HTML, CSS and native JavaScript ES modules.
 
-## Requirements
-
-- Node.js 20 or newer
-- npm
-
 ## Development
 
 ```bash
@@ -17,6 +12,10 @@ npm test
 
 For local preview, serve the repository root with any static HTTP server. ES modules should not be opened through a `file://` URL.
 
+## Admin panel
+
+Admin panelga kirish 4 xonali doimiy PIN-kod orqali amalga oshadi. Hozirgi vaqtinchalik versiyada PIN frontend kodida tekshiriladi. GitHub Pages statik hosting bo‘lgani uchun bu usul xavfsiz autentifikatsiya hisoblanmaydi; sayt serverga ko‘chirilganda PIN tekshiruvini server tomoniga o‘tkazish kerak.
+
 ## Project structure
 
 ```text
@@ -26,23 +25,16 @@ overa/
 ├── js/
 │   ├── app.js
 │   ├── auth.js
+│   ├── admin.js
 │   ├── calendar.js
 │   └── weather.js
 ├── tests/
-│   └── calendar.test.js
 ├── index.html
-├── eslint.config.js
 └── package.json
 ```
-
-## Security
-
-The previous hard-coded client-side PIN has been removed. A PIN embedded in browser JavaScript is public and cannot protect admin functionality. The admin form is intentionally disabled until a real server-side authentication provider is connected. Protect privileged routes and data on the server; do not treat hidden UI elements as access control.
 
 ## External data
 
 - Weather: Open-Meteo geocoding and forecast APIs.
 
 Automated tests cover calendar date calculations and weather-code labels. External API availability and live browser rendering still require manual smoke testing.
-
-External services may impose rate limits or change response formats. The dashboard requires an internet connection.

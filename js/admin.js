@@ -1,9 +1,8 @@
 export function initializeAdminDashboard() {
   const dashboard = document.getElementById('adminDashboard');
-  if (!dashboard) return;
+  if (!dashboard) return { show() {}, hide() {} };
 
   const toast = document.getElementById('adminToast');
-  const exitButton = document.getElementById('adminExit');
 
   dashboard.querySelectorAll('[data-admin-placeholder]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -13,9 +12,17 @@ export function initializeAdminDashboard() {
     });
   });
 
-  exitButton?.addEventListener('click', () => {
+  const show = () => {
+    document.querySelector('.content-grid')?.setAttribute('hidden', '');
+    document.querySelector('.hero')?.setAttribute('hidden', '');
+    dashboard.hidden = false;
+  };
+
+  const hide = () => {
     dashboard.hidden = true;
     document.querySelector('.content-grid')?.removeAttribute('hidden');
     document.querySelector('.hero')?.removeAttribute('hidden');
-  });
+  };
+
+  return { show, hide };
 }
