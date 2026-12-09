@@ -6,6 +6,7 @@ Responsive Uzbek-language dashboard built with semantic HTML, CSS and native Jav
 
 - Node.js 20 or newer
 - npm
+- Supabase project
 
 ## Development
 
@@ -17,6 +18,28 @@ npm test
 
 For local preview, serve the repository root with any static HTTP server. ES modules should not be opened through a `file://` URL.
 
+## Supabase admin authentication setup
+
+The admin login uses Supabase Auth email/password. The browser only contains the Supabase project URL and publishable anon key; never put a service-role key in this repository.
+
+1. Create a Supabase project.
+2. In **Project Settings → API**, copy the Project URL and anon/public key.
+3. Put those values in `js/supabase-config.js` (replace the two placeholders).
+4. In **Authentication → Users**, create the admin user with an email and password.
+5. In the Supabase SQL Editor, grant that account the admin role (replace the email):
+
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb)
+  || '{"role":"admin"}'::jsonb
+where email = 'admin@example.com';
+```
+
+6. Sign out and sign in again so the refreshed user session contains the updated role.
+7. In **Authentication → URL Configuration**, add your GitHub Pages site URL to the allowed redirect/site URLs.
+
+The frontend verifies the authenticated user with Supabase and only reveals the admin dashboard when `app_metadata.role` is `admin`. Do not grant the role through user-editable `user_metadata`. Any future admin data/API must also enforce authorization with Supabase Row Level Security policies; hiding UI is not a security boundary.
+
 ## Project structure
 
 ```text
@@ -26,23 +49,18 @@ overa/
 ├── js/
 │   ├── app.js
 │   ├── auth.js
+│   ├── admin.js
+│   ├── supabase-config.js
 │   ├── calendar.js
 │   └── weather.js
 ├── tests/
-│   └── calendar.test.js
 ├── index.html
-├── eslint.config.js
 └── package.json
 ```
-
-## Security
-
-The previous hard-coded client-side PIN has been removed. A PIN embedded in browser JavaScript is public and cannot protect admin functionality. The admin form is intentionally disabled until a real server-side authentication provider is connected. Protect privileged routes and data on the server; do not treat hidden UI elements as access control.
 
 ## External data
 
 - Weather: Open-Meteo geocoding and forecast APIs.
+- Authentication: Supabase Auth.
 
 Automated tests cover calendar date calculations and weather-code labels. External API availability and live browser rendering still require manual smoke testing.
-
-External services may impose rate limits or change response formats. The dashboard requires an internet connection.
