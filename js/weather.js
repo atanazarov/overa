@@ -104,7 +104,8 @@ async function getPlace() {
 }
 
 export async function loadWeather() {
-  const cachedWeather = readCache(WEATHER_CACHE_KEY, STALE_WEATHER_TTL);
+  const freshWeather = readCache(WEATHER_CACHE_KEY, WEATHER_CACHE_TTL);
+  const cachedWeather = freshWeather || readCache(WEATHER_CACHE_KEY, STALE_WEATHER_TTL);
   const cachedPlace = readCache(PLACE_CACHE_KEY, PLACE_CACHE_TTL);
 
   if (cachedWeather && cachedPlace) renderWeather(cachedPlace, cachedWeather);
