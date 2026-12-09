@@ -29,6 +29,10 @@ const WEATHER_LABELS = {
   99: ['Kuchli do‘l bilan momaqaldiroq', '⛈️']
 };
 
+export function getWeatherLabel(code) {
+  return WEATHER_LABELS[code] || ['O‘zgaruvchan', '🌤️'];
+}
+
 async function fetchJson(url, signal) {
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -49,8 +53,7 @@ export async function loadWeather() {
     const current = weatherData.current;
     if (!current) throw new Error('Ob-havo ma’lumoti mavjud emas');
 
-    const [label, icon] = WEATHER_LABELS[current.weather_code] ||
-      ['O‘zgaruvchan', '🌤️'];
+    const [label, icon] = getWeatherLabel(current.weather_code);
 
     document.getElementById('city').textContent = place.name;
     document.getElementById('temperature').textContent =
