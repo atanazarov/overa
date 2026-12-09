@@ -1,15 +1,49 @@
-# Sherzod Dashboard
+# Overa Dashboard
 
-Responsive Uzbek-language dashboard with a live clock, monthly calendar, Xiva weather (Open-Meteo), and admin login UI.
+Responsive Uzbek-language dashboard built with semantic HTML, CSS and native JavaScript ES modules.
 
-## Run locally
+## Requirements
 
-Open `index.html` in a modern browser, or serve this folder with any static web server.
+- Node.js 20 or newer
+- npm
 
-## Important: admin authentication
+## Development
 
-The admin form is currently a visual/front-end placeholder. It intentionally does not validate a password in browser code. Before using it as a real admin login, connect a secure authentication backend (for example Supabase Auth or Firebase Authentication) and protect admin routes/data server-side.
+```bash
+npm install
+npm run lint
+npm test
+```
 
-## Weather
+For local preview, serve the repository root with any static HTTP server. ES modules should not be opened through a `file://` URL.
 
-Weather is loaded from the public Open-Meteo geocoding and forecast APIs. Internet access is required.
+## Project structure
+
+```text
+overa/
+├── css/
+│   └── main.css
+├── js/
+│   ├── app.js
+│   ├── auth.js
+│   ├── calendar.js
+│   ├── rates.js
+│   └── weather.js
+├── tests/
+│   └── calendar.test.js
+├── index.html
+├── eslint.config.js
+└── package.json
+```
+
+## Security
+
+The previous hard-coded client-side PIN has been removed. A PIN embedded in browser JavaScript is public and cannot protect admin functionality. The admin form is intentionally disabled until a real server-side authentication provider is connected. Protect privileged routes and data on the server; do not treat hidden UI elements as access control.
+
+## External data
+
+- Weather: Open-Meteo geocoding and forecast APIs.
+- USD and gold: Central Bank of Uzbekistan public pages/APIs.
+- Bitcoin: CoinGecko public API.
+
+External services may impose rate limits or change response formats. The dashboard requires an internet connection.
