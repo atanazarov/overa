@@ -24,9 +24,6 @@
         <a href="https://www.instagram.com/atanazarov.sh?cnvx=aWxnczJnNDdveHZo" aria-label="Instagram" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
         <a href="mailto:shukhratovich.sh@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></a>
           </nav>
-          <button class="rates-open-button" id="openRates" type="button" aria-controls="ratesDashboard">
-            Valyuta kurslari <span aria-hidden="true">→</span>
-          </button>
         </section>
         <section class="weather glass" aria-label="Ob-havo">
           <div class="weather-main">
@@ -55,47 +52,18 @@
       </section>
       <section class="panel admin-panel" aria-label="Admin panelga kirish">
         <div class="admin-heading"><svg viewBox="0 0 24 24" aria-label="Qulf"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></div>
-        <form id="loginForm" autocomplete="off">
+        <form id="loginForm" autocomplete="off" aria-describedby="loginMessage">
           <div class="pin-inputs" role="group" aria-label="4 xonali PIN-kod">
-            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="1-raqam" required />
-            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="2-raqam" required />
-            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="3-raqam" required />
-            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="4-raqam" required />
+            <input class="pin-digit" type="text" disabled inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="1-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" disabled aria-label="2-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" disabled aria-label="3-raqam" required />
+            <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" disabled aria-label="4-raqam" required />
           </div>
-          <button class="login-button" type="submit">Verification</button>
-          <p class="login-message" id="loginMessage" role="status"></p>
+          <button class="login-button" type="submit" disabled>Admin kirishi o‘chiq</button>
+          <p class="login-message" id="loginMessage" role="status">Server autentifikatsiyasi ulanmaguncha admin panelga kirish o‘chirilgan.</p>
         </form>
       </section>
-    </section>
-    <section class="rates-dashboard" id="ratesDashboard" hidden aria-label="Valyuta kurslari">
-      <header class="rates-top">
-        <button class="rates-back-button" id="closeRates" type="button">← Asosiy sahifa</button>
-        <span id="ratesClock"></span>
-        <span id="ratesDate"></span>
-      </header>
-      <div class="rates-layout">
-        <section class="rate-center">
-          <div class="rate-circle">
-            <span class="selected-code" id="selectedCode">USD</span>
-            <strong id="selectedRate">—</strong>
-            <span class="selected-unit" id="selectedUnit">UZS</span>
-          </div>
-          <div class="rate-chart" id="rateChart" aria-label="Kurs grafigi"></div>
-        </section>
-        <nav class="period-selector" aria-label="Grafik davrini tanlash">
-          <button type="button" class="period-option active" data-period="DAY" aria-pressed="true">Kun</button>
-          <button type="button" class="period-option" data-period="WEEK" aria-pressed="false">Hafta</button>
-          <button type="button" class="period-option" data-period="MONTH" aria-pressed="false">Oy</button>
-          <button type="button" class="period-option" data-period="YEAR" aria-pressed="false">Yil</button>
-        </nav>
-        <nav class="currency-selector" aria-label="Valyuta tanlash">
-          <button type="button" class="currency-option active" data-currency="USD">USD</button>
-          <button type="button" class="currency-option" data-currency="GOLD">OLTIN</button>
-          <button type="button" class="currency-option" data-currency="BTC">BTC</button>
-        </nav>
-      </div>
-    </section>
-  </main>
+    </section></main>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>

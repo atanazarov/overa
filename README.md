@@ -27,7 +27,6 @@ overa/
 │   ├── app.js
 │   ├── auth.js
 │   ├── calendar.js
-│   ├── rates.js
 │   └── weather.js
 ├── tests/
 │   └── calendar.test.js
@@ -43,7 +42,7 @@ The previous hard-coded client-side PIN has been removed. A PIN embedded in brow
 ## External data
 
 - Weather: Open-Meteo geocoding and forecast APIs.
-- USD and gold: Central Bank of Uzbekistan public pages/APIs.
-- Bitcoin: CoinGecko public API.
+
+Automated tests cover calendar date calculations and weather-code labels. External API availability and live browser rendering still require manual smoke testing.
 
 External services may impose rate limits or change response formats. The dashboard requires an internet connection.
