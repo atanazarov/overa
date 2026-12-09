@@ -43,7 +43,9 @@ The previous hard-coded client-side PIN has been removed. A PIN embedded in brow
 ## External data
 
 - Weather: Open-Meteo geocoding and forecast APIs.
-- USD and gold: Central Bank of Uzbekistan public pages/APIs.
+- USD and historical USD rates: Central Bank of Uzbekistan JSON API. Gold: the Central Bank's public gold-bar price page (HTML structure can change).
 - Bitcoin: CoinGecko public API.
+
+Automated tests cover calendar date calculations, weather-code labels and exchange-rate parsing. External API availability and live browser rendering still require manual smoke testing.
 
 External services may impose rate limits or change response formats. The dashboard requires an internet connection.
