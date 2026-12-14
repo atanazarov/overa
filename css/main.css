@@ -25,7 +25,7 @@ button, input { font: inherit; }
   background:
     linear-gradient(90deg, rgba(5, 28, 53, .52), rgba(7, 35, 62, .10) 62%, rgba(5, 24, 45, .2)),
     linear-gradient(0deg, rgba(10, 37, 65, .38), rgba(10, 37, 65, .18)),
-    url("https://cdn.wallpaperhub.app/cloudcache/d/7/b/8/8/0/d7b880d4b85ccbb6bb6e593e0bd1a6369d584a95.png") center / cover;
+    url("../assets/Wallpaper - Windows 11.webp") center / cover;
 }
 
 .dashboard::before {
@@ -545,7 +545,7 @@ button, input { font: inherit; }
     background-image:
       linear-gradient(90deg, rgba(5, 28, 53, .52), rgba(7, 35, 62, .10) 62%, rgba(5, 24, 45, .2)),
       linear-gradient(0deg, rgba(10, 37, 65, .38), rgba(10, 37, 65, .18)),
-      url("https://cdn.wallpaperhub.app/cloudcache/d/7/b/8/8/0/d7b880d4b85ccbb6bb6e593e0bd1a6369d584a95.png");
+      url("../assets/Wallpaper - Windows 11.webp");
     background-position: center;
   }
   .hero-grid { padding: 35px 5% 30px; }
