@@ -188,7 +188,9 @@ button, input { font: inherit; }
   padding: 28px 30px;
   border: 1px solid rgba(255, 255, 255, .95);
   border-radius: 25px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(247, 249, 253, .88));
+  background: linear-gradient(145deg, rgba(255, 255, 255, .82), rgba(247, 249, 253, .74));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   box-shadow: 0 14px 35px rgba(31, 54, 82, .15), inset 0 1px 0 #fff;
   color: #111827;
 }
@@ -275,7 +277,9 @@ button, input { font: inherit; }
 
 .admin-panel {
   padding: 42px 6.5%;
-  background: linear-gradient(140deg, rgba(255, 255, 255, .97), rgba(244, 247, 252, .9));
+  background: linear-gradient(140deg, rgba(255, 255, 255, .82), rgba(244, 247, 252, .74));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .admin-heading {
